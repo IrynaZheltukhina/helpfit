@@ -1,0 +1,56 @@
+version: '3.9'
+
+services:
+
+  # ─── PostgreSQL ──────────────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       helpfit
+      POSTGRES_USER:     helpfit
+      POSTGRES_PASSWORD: helpfit123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/src/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helpfit -d helpfit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "5433:5432"
+
+  # ─── Express API ─────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://helpfit:helpfit123@db:5432/helpfit
+      JWT_SECRET:   helpfit-jwt-secret-change-in-production
+      PORT:         3000
+      CORS_ORIGIN:  http://localhost
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/app/uploads
+    ports:
+      - "3000:3000"
+
+  # ─── Angular (nginx) ─────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./helpfit
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  postgres_data:
+  uploads_data:

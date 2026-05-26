@@ -1,0 +1,45 @@
+.cart-page { padding: 40px 0 80px; }
+.cart-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.cart-section h2, .delivery-section h2 { font-size: 22px; font-weight: 700; margin-bottom: 20px; }
+.cart-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.cart-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px; border: 1.5px solid var(--gray-border); border-radius: 10px;
+}
+.cart-item-icon {
+  width: 48px; height: 48px; background: var(--primary-light); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--primary);
+  svg { width: 22px; height: 22px; stroke: currentColor; fill: none; }
+}
+.cart-item-info { flex: 1;
+  h4         { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .item-size { font-size: 13px; color: var(--text-secondary); margin-bottom: 1px; }
+  .item-meta { font-size: 13px; color: var(--text-muted); }
+}
+.cart-remove {
+  background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 4px; transition: color .2s; display: flex;
+  svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
+  &:hover { color: #ef4444; }
+}
+.empty-cart { font-size: 14px; color: var(--text-secondary); padding: 16px; text-align: center; }
+.cart-summary { border: 1.5px solid var(--gray-border); border-radius: 10px; padding: 16px; }
+.summary-row {
+  display: flex; justify-content: space-between; font-size: 14px;
+  padding: 7px 0; color: var(--text-secondary); border-bottom: 1px solid var(--gray-border);
+  &:last-child { border-bottom: none; font-weight: 600; color: var(--dark); }
+  span:last-child { font-weight: 600; color: var(--dark); }
+}
+.form-section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--text-secondary); margin-bottom: 12px;
+}
+.success-card {
+  max-width: 480px; margin: 80px auto; text-align: center; padding: 48px 32px;
+  border: 1.5px solid var(--gray-border); border-radius: 16px;
+  h2 { font-size: 24px; font-weight: 700; margin: 20px 0 12px; }
+  p  { font-size: 15px; color: var(--text-secondary); line-height: 1.6; }
+}
+.success-icon {
+  width: 64px; height: 64px; background: var(--primary); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto;
+}

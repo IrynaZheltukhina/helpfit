@@ -1,0 +1,107 @@
+<div class="container add-item-page">
+  <h1>Передати річ</h1>
+
+  @if (submitted()) {
+    <div class="success-card">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:32px;height:32px"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Річ додано до каталогу!</h2>
+      <p>Дякуємо! Ваша річ вже доступна іншим користувачам платформи.</p>
+    </div>
+  } @else {
+    <div class="add-item-layout">
+
+      <!-- Left: Form -->
+      <div>
+        <!-- Photo Upload -->
+        <p class="upload-label">Фото речі</p>
+        <div class="upload-zone" [class.dragover]="dragover()"
+             (dragover)="$event.preventDefault(); dragover.set(true)"
+             (dragleave)="dragover.set(false)"
+             (drop)="onDrop($event)"
+             (click)="fileInput.click()">
+          @if (previewUrl()) {
+            <img [src]="previewUrl()" alt="preview" style="max-height:200px;border-radius:8px;object-fit:contain">
+          } @else {
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;color:var(--primary)"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+            </div>
+            <p>Перетягніть фото або натисніть</p>
+            <small>JPG, PNG до 10 МБ</small>
+          }
+        </div>
+        <input #fileInput type="file" accept="image/*" style="display:none" (change)="onFileChange($event)">
+
+        <!-- Name -->
+        <div class="form-group">
+          <label>Назва товару</label>
+          <input type="text" placeholder="Приклад: Зимова куртка" [(ngModel)]="itemName" name="itemName">
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label>Категорія</label>
+          <div class="filter-tags">
+            @for (c of categories; track c) {
+              <button type="button" class="tag" [class.active]="activeCateg() === c" (click)="activeCateg.set(c)">{{ c }}</button>
+            }
+          </div>
+        </div>
+
+        <!-- Size -->
+        <div class="form-group">
+          <label>Розмір</label>
+          <div class="filter-tags">
+            @for (s of sizes; track s) {
+              <button type="button" class="tag" [class.active]="activeSizes().includes(s)" (click)="toggleSize(s)">{{ s }}</button>
+            }
+          </div>
+        </div>
+
+        <!-- Season -->
+        <div class="form-group">
+          <label>Сезон</label>
+          <div class="filter-tags">
+            @for (s of seasons; track s) {
+              <button type="button" class="tag" [class.active]="activeSeasons().includes(s)" (click)="toggleSeason(s)">{{ s }}</button>
+            }
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group">
+          <label>Стать</label>
+          <div class="filter-tags">
+            @for (g of genders; track g) {
+              <button type="button" class="tag" [class.active]="activeGender() === g" (click)="activeGender.set(g)">{{ g }}</button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Publish -->
+      <div class="add-item-right">
+        <div class="publish-card">
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px" (click)="submit()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Додати річ +
+          </button>
+          <p>Після публікації річ з'явиться в каталозі та стане доступна іншим</p>
+        </div>
+        <div class="tips-card">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;stroke:var(--primary);flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Поради донору
+          </h4>
+          <ul>
+            <li>Додайте лише 1 фото речі при хорошому освітленні</li>
+            <li>Заповніть усі поля: Назва товару, Категорія, Розмір, Сезон та Стать</li>
+            <li>Після завершення введення даних натисніть кнопку «Додати річ +»</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  }
+</div>

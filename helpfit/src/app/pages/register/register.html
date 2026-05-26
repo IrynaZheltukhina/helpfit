@@ -1,0 +1,83 @@
+<div class="auth-page">
+
+  <!-- Left -->
+  <div class="auth-left">
+    <h1>Приєднуйтесь до HelpFit — допомагайте та отримуйте допомогу</h1>
+    <p>Реєстрація займає хвилину. Після цього ви зможете отримати одяг або передавати речі тим, хто цього потребує.</p>
+    <div class="auth-feature">
+      <div class="auth-feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div class="auth-feature-text"><h4>Каталог речей</h4><p>Переглядайте та замовляйте одяг безкоштовно</p></div>
+    </div>
+    <div class="auth-feature">
+      <div class="auth-feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <div class="auth-feature-text"><h4>Передавайте непотрібне</h4><p>Додавайте речі, які хочете передати іншим</p></div>
+    </div>
+    <div class="auth-feature">
+      <div class="auth-feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="auth-feature-text"><h4>Ваші дані захищені</h4><p>Ми не передаємо інформацію третім особам</p></div>
+    </div>
+  </div>
+
+  <!-- Right -->
+  <div class="auth-right">
+    <h2>Створити акаунт</h2>
+    <p class="auth-link">Вже маєте акаунт? <a routerLink="/login">Увійти</a></p>
+
+    <form (ngSubmit)="submit()">
+      @if (error()) { <div class="error-msg">{{ error() }}</div> }
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ім'я <span class="req">*</span></label>
+          <input type="text" placeholder="Введіть ім'я" [(ngModel)]="name" name="name">
+        </div>
+        <div class="form-group">
+          <label>Прізвище <span class="req">*</span></label>
+          <input type="text" placeholder="Введіть прізвище" [(ngModel)]="surname" name="surname">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" placeholder="Введіть email" [(ngModel)]="email" name="email">
+      </div>
+      <div class="form-group">
+        <label>Номер телефону <span class="req">*</span></label>
+        <input type="tel" placeholder="+38(0__)___-__-__" [(ngModel)]="phone" name="phone">
+      </div>
+      <div class="form-group">
+        <label>Пароль <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input [type]="showPw() ? 'text' : 'password'" placeholder="Мінімум 8 символів" [(ngModel)]="password" name="password">
+          <button type="button" class="input-suffix" (click)="showPw.set(!showPw())">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Підтвердження пароля <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input [type]="showConfirm() ? 'text' : 'password'" placeholder="Введіть пароль" [(ngModel)]="confirm" name="confirm">
+          <button type="button" class="input-suffix" (click)="showConfirm.set(!showConfirm())">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="agreed" name="agreed">
+          Я погоджуюсь з <a routerLink="#">політикою конфіденційності</a> та <a routerLink="#">умовами використання</a> платформи HelpFit
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Зареєструватись
+      </button>
+    </form>
+  </div>
+
+</div>

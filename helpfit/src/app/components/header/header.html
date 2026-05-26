@@ -1,0 +1,43 @@
+<header class="header">
+  <div class="header-inner">
+
+    <a routerLink="/" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.73V8l8 6H3l8-6V6.73A2 2 0 0 1 12 3z"/>
+        </svg>
+      </div>
+      HelpFit
+    </a>
+
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Головна</a>
+      <a routerLink="/catalog" routerLinkActive="active">Каталог</a>
+      <a routerLink="/" fragment="how-it-works">Як це працює</a>
+    </nav>
+
+    <div class="header-actions">
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/profile" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Мій профіль
+        </a>
+        <a routerLink="/cart" class="btn btn-outline btn-sm cart-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          Кошик
+          @if (cart.count() > 0) {
+            <span class="cart-count">{{ cart.count() }}</span>
+          }
+        </a>
+      } @else {
+        <a routerLink="/login" class="btn btn-primary">Вхід / Реєстрація</a>
+      }
+    </div>
+
+  </div>
+</header>
